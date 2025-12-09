@@ -8,14 +8,9 @@ const __dirname = path.dirname(__filename);
 
 export const getSales = async (req, res) => {
   try {
-    const csvFilePath = path.join(__dirname, "../data/sales.csv");
+    const csvFilePath = path.resolve(__dirname, "../data/sales.csv");
 
-    let {
-      page = 1,
-      limit = 10,
-      search = "",
-      sort,
-    } = req.query;
+    let { page = 1, limit = 10, search = "", sort } = req.query;
 
     page = Number(page);
     limit = Number(limit);
@@ -23,12 +18,16 @@ export const getSales = async (req, res) => {
     const results = [];
 
     fs.createReadStream(csvFilePath)
+      .on("error", (error) => {
+        console.error("CSV File Read Error:", error);
+        return res.status(500).json({ success: false, message: "CSV File Missing" });
+      })
       .pipe(csv())
       .on("data", (row) => {
         results.push(row);
       })
       .on("end", () => {
-        // 🔍 Search by product or customer
+        // Search support
         if (search) {
           const regex = new RegExp(search, "i");
           results = results.filter(
@@ -38,14 +37,11 @@ export const getSales = async (req, res) => {
           );
         }
 
-        // 🔽 Sorting
+        // Sorting
         if (sort === "date_desc") {
           results.sort((a, b) => new Date(b.date) - new Date(a.date));
-        } else if (sort === "qty_desc") {
-          results.sort((a, b) => b.quantity - a.quantity);
         }
 
-        // 📄 Pagination
         const total = results.length;
         const start = (page - 1) * limit;
         const paginatedData = results.slice(start, start + limit);
