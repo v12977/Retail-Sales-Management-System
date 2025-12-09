@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import mongoose from "mongoose";
+// import mongoose from "mongoose";
 
 dotenv.config();
 const app = express();
@@ -12,9 +12,9 @@ app.use(express.json());
 const PORT = process.env.PORT || 8080;
 
 // Database connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log("DB Error:", err));
+// mongoose.connect(process.env.MONGO_URI)
+//   .then(() => console.log("MongoDB Connected"))
+//   .catch((err) => console.log("DB Error:", err));
 
 // Basic route
 app.get("/", (req, res) => {
