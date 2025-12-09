@@ -1,0 +1,16 @@
+sale_id,product_name,customer_name,quantity,price,date
+1,Laptop,Ravi Kumar,1,55000,2024-10-12
+2,Smartphone,Anjali Sharma,2,18000,2024-11-01
+3,Headphones,Amit Verma,3,1500,2024-11-05
+4,Mouse,Deepak Singh,2,700,2024-11-10
+5,Keyboard,Pooja Patel,1,1200,2024-11-12
+6,Monitor,Arjun Mehta,1,8000,2024-11-18
+7,USB Cable,Ritika Das,4,200,2024-11-20
+8,Charger,Sameer Khan,2,900,2024-11-23
+9,Smartwatch,Neha Gupta,1,6000,2024-11-25
+10,Printer,Ashutosh Yadav,1,10000,2024-11-28
+11,Laptop,Ravi Kumar,1,55000,2024-12-01
+12,Keyboard,Pooja Patel,1,1200,2024-12-03
+13,Mouse,Deepak Singh,3,700,2024-12-07
+14,Smartphone,Anjali Sharma,1,18000,2024-12-10
+15,Headphones,Amit Verma,2,1500,2024-12-12
