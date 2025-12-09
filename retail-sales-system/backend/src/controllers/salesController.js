@@ -15,7 +15,7 @@ export const getSales = async (req, res) => {
     page = Number(page);
     limit = Number(limit);
 
-    const results = [];
+    let results = [];
 
     fs.createReadStream(csvFilePath)
       .on("error", (error) => {
